@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INDEX — Theme Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F0EA;
+    --ink:#15140F;
+    --muted:#5C5A50;
+    --line:#CFCABD;
+    --cobalt:#1B36D4;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--display);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cobalt);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}
+
+  /* ---- crop-mark frame ---- */
+  .frame{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+    position:relative;
+  }
+
+  /* ---- masthead ---- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    padding:54px 0 26px;
+    margin-bottom:8px;
+  }
+  .mast-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .wordmark{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .doc-id{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.18em;
+    color:var(--muted);
+    text-transform:uppercase;
+    text-align:right;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(34px,6vw,58px);
+    letter-spacing:-0.03em;
+    line-height:1.02;
+    margin:32px 0 14px;
+  }
+  .lede{
+    font-size:19px;
+    color:var(--muted);
+    max-width:54ch;
+    margin:0 0 6px;
+  }
+
+  /* ---- spec table under hero ---- */
+  .spec-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);
+    margin:34px 0 0;
+  }
+  .spec-cell{
+    padding:14px 16px;
+    border-right:1px solid var(--line);
+  }
+  .spec-cell:last-child{border-right:none;}
+  .spec-cell .k{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:block;
+    margin-bottom:5px;
+  }
+  .spec-cell .v{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--ink);
+  }
+
+  /* ---- TOC ---- */
+  nav.toc{
+    margin:48px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+  }
+  .toc-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .toc-list{
+    list-style:none;
+    margin:0;padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2px 40px;
+  }
+  .toc-list li{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    padding:6px 0;
+    border-bottom:1px dotted var(--line);
+  }
+  .toc-num{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--cobalt);
+    min-width:26px;
+  }
+  .toc-list a{color:var(--ink);}
+
+  /* ---- sections ---- */
+  section{
+    padding:46px 0;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:24px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cobalt);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--cobalt);
+    display:inline-block;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(24px,3.4vw,34px);
+    letter-spacing:-0.02em;
+    margin:0 0 18px;
+    line-height:1.1;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    margin:30px 0 8px;
+  }
+  p{margin:0 0 16px;max-width:66ch;}
+  ul,ol{max-width:66ch;padding-left:22px;}
+  li{margin:0 0 8px;}
+  strong{font-weight:600;}
+  code{
+    font-family:var(--mono);
+    font-size:0.88em;
+    background:rgba(27,54,212,0.07);
+    color:var(--cobalt);
+    padding:2px 6px;
+    border-radius:0;
+  }
+
+  /* numbered step / settings tables */
+  .keytable{
+    width:100%;
+    border-collapse:collapse;
+    margin:18px 0;
+    font-size:15px;
+  }
+  .keytable th,.keytable td{
+    text-align:left;
+    padding:11px 14px;
+    border:1px solid var(--line);
+    vertical-align:top;
+  }
+  .keytable th{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:500;
+    background:rgba(21,20,15,0.03);
+  }
+  .keytable td:first-child{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+
+  /* callout */
+  .note{
+    border-left:2px solid var(--cobalt);
+    padding:14px 0 14px 18px;
+    margin:22px 0;
+    background:rgba(27,54,212,0.04);
+    padding-right:18px;
+  }
+  .note .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cobalt);
+    display:block;
+    margin-bottom:6px;
+  }
+  .note p{margin:0;}
+
+  /* FAQ */
+  details{
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+  }
+  summary{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:17px;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";
+    font-family:var(--mono);
+    color:var(--cobalt);
+    font-size:20px;
+    line-height:1;
+  }
+  details[open] summary::after{content:"\2212";}
+  details p{margin:14px 0 0;color:var(--muted);}
+
+  /* footer */
+  footer{
+    padding:48px 0 80px;
+  }
+  .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+  }
+  .foot-note{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:640px){
+    .spec-strip{grid-template-columns:repeat(2,1fr);}
+    .spec-cell:nth-child(2){border-right:none;}
+    .spec-cell:nth-child(1),.spec-cell:nth-child(2){border-bottom:1px solid var(--line);}
+    .toc-list{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div class="wordmark">Index</div>
+      <div class="doc-id">Doc&nbsp;/&nbsp;v1.2.9<br>Theme&nbsp;documentation</div>
+    </div>
+    <h1>Setup &amp; reference</h1>
+    <p class="lede">Everything needed to install, configure, and operate the Index theme — written for the specimen sheet, read like a label.</p>
+
+    <div class="spec-strip">
+      <div class="spec-cell"><span class="k">Platform</span><span class="v">Online Store 2.0</span></div>
+      <div class="spec-cell"><span class="k">Presets</span><span class="v">Index · Archive</span></div>
+      <div class="spec-cell"><span class="k">Best for</span><span class="v">Clinical skincare</span></div>
+      <div class="spec-cell"><span class="k">Support</span><span class="v">2 business days</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <div class="toc-label">Contents</div>
+    <ul class="toc-list">
+      <li><span class="toc-num">01</span><a href="#install">Installing the theme</a></li>
+      <li><span class="toc-num">02</span><a href="#presets">Choosing a preset</a></li>
+      <li><span class="toc-num">03</span><a href="#navigation">Navigation &amp; menus</a></li>
+      <li><span class="toc-num">04</span><a href="#home">Building the home page</a></li>
+      <li><span class="toc-num">05</span><a href="#products">Product &amp; specimen data</a></li>
+      <li><span class="toc-num">06</span><a href="#collection">Collection &amp; filtering</a></li>
+      <li><span class="toc-num">07</span><a href="#blog">The Batch Journal blog</a></li>
+      <li><span class="toc-num">08</span><a href="#colors">Colors &amp; typography</a></li>
+      <li><span class="toc-num">09</span><a href="#faq">FAQ</a></li>
+      <li><span class="toc-num">10</span><a href="#support">Support</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="install">
+      <div class="eyebrow">Section 01</div>
+      <h2>Installing the theme</h2>
+      <p>After purchasing, the theme is added to your store's theme library. Go to <strong>Online Store → Themes</strong>, find Index under your theme library, and choose <strong>Customize</strong> to begin editing, or <strong>Publish</strong> to make it live.</p>
+      <p>On a fresh install the theme loads with demo copy in place so you can see how each section is meant to read. Demo imagery does not transfer on install — you'll replace placeholder images with your own product and lifestyle photography.</p>
+      <div class="note">
+        <span class="tag">Recommended</span>
+        <p>Duplicate your current live theme before publishing Index, so you always have a one-click way back.</p>
+      </div>
+    </section>
+
+    <section id="presets">
+      <div class="eyebrow">Section 02</div>
+      <h2>Choosing a preset</h2>
+      <p>Index ships with two theme styles. Switch between them in the theme editor under <strong>Theme settings → Theme styles</strong>.</p>
+      <table class="keytable">
+        <thead><tr><th>Preset</th><th>Character</th><th>Use it when</th></tr></thead>
+        <tbody>
+          <tr><td>Index</td><td>Warm paper background, cobalt accent. The default specimen-sheet look.</td><td>Your brand leans bright, clinical, and editorial.</td></tr>
+          <tr><td>Archive</td><td>A document-led alternate styling of the same architecture.</td><td>You want a quieter, more archival presentation.</td></tr>
+        </tbody>
+      </table>
+      <p>Both presets use the same sections and settings — switching a preset changes the styling, not your content, so you can preview both before committing.</p>
+    </section>
+
+    <section id="navigation">
+      <div class="eyebrow">Section 03</div>
+      <h2>Navigation &amp; menus</h2>
+      <p>Index reads its menus from <strong>Content → Menus</strong> in your Shopify admin, the same as any theme. Three menu slots matter:</p>
+      <table class="keytable">
+        <thead><tr><th>Menu</th><th>Where it shows</th><th>Default handle</th></tr></thead>
+        <tbody>
+          <tr><td>Main menu</td><td>Header navigation. Supports nested drop-down menus.</td><td><code>main-menu</code></td></tr>
+          <tr><td>Footer menu</td><td>Footer link columns.</td><td><code>footer</code></td></tr>
+          <tr><td>Collection tabs</td><td>The tab strip above collection pages.</td><td>Assign in the Collection section settings</td></tr>
+        </tbody>
+      </table>
+      <h3>Setting up collection tabs</h3>
+      <p>The tab strip lets customers jump between collections from the top of any collection page. To enable it: create a menu under <strong>Content → Menus</strong> (for example, <em>Collection tabs</em>), add the collections you want shown, then open the Collection section in the theme editor and select that menu in the <strong>Collection tabs menu</strong> setting. On mobile the tabs collapse into a single dropdown to save space. Leave the setting empty to hide the strip entirely.</p>
+    </section>
+
+    <section id="home">
+      <div class="eyebrow">Section 04</div>
+      <h2>Building the home page</h2>
+      <p>The home page is assembled from purpose-built sections in the theme editor. Add, remove, and reorder them under <strong>Online Store → Customize</strong>. Each is designed around the "fully disclosed" concept.</p>
+      <table class="keytable">
+        <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Hero formula</td><td>Specimen-sheet hero with a headline, active-ingredient blocks, and a spec panel. Add one active block per ingredient you want to feature.</td></tr>
+          <tr><td>Ticker</td><td>Scrolling claim strip. Add one item block per claim (for example, <em>Fragrance free</em>).</td></tr>
+          <tr><td>Formula index</td><td>Product grid pulled from a collection you choose. Set the collection, column count, and product limit.</td></tr>
+          <tr><td>Actives ledger</td><td>An ingredient table rendered as editorial layout. Add one ingredient block per row with name, concentration, function, and source.</td></tr>
+          <tr><td>Evidence strip</td><td>Clinical-result statistics. Add one stat block per figure.</td></tr>
+          <tr><td>Protocol</td><td>A numbered routine. Add one step block per step.</td></tr>
+          <tr><td>Batch journal</td><td>Pulls recent posts from a blog you select.</td></tr>
+          <tr><td>Closing form</td><td>Final call-to-action with two configurable buttons.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <span class="tag">Before you publish</span>
+        <p>A few sections need a resource assigned: set the collection on <strong>Formula index</strong>, the blog on <strong>Batch journal</strong>, and the button links on <strong>Closing form</strong> and <strong>Evidence strip</strong>. Sections with an unset link will hide the button rather than show a dead one.</p>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="eyebrow">Section 05</div>
+      <h2>Product &amp; specimen data</h2>
+      <p>The product page is built from blocks in the main product section, so you control exactly what shows and in what order. Standard blocks cover title, price, vendor, description, variant pickers, quantity, and the add-to-cart button.</p>
+      <h3>Showing ingredient concentrations</h3>
+      <p>The theme's signature is its treatment of ingredient data. Enter active percentages and specifications using the product's blocks and metafields so they render as the specimen table rather than buried body text. Where a product has variants at different prices, the theme shows the price range automatically.</p>
+      <h3>Variant images and media</h3>
+      <p>Associate an image with each variant in your product admin and the theme will swap the gallery to match the selected variant. Rich media — video, 3D models — is supported in the product gallery.</p>
+    </section>
+
+    <section id="collection">
+      <div class="eyebrow">Section 06</div>
+      <h2>Collection &amp; filtering</h2>
+      <p>Collection pages support native Shopify faceted filtering. Filters are managed under <strong>Online Store → Navigation → Filters</strong> (or the Search &amp; Discovery app) — the theme renders whatever filters you enable there.</p>
+      <table class="keytable">
+        <thead><tr><th>Feature</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Filter sidebar</td><td>Type, price, and availability filters. Falls back to tag links if filters aren't configured.</td></tr>
+          <tr><td>Price slider</td><td>A dual-handle slider synced to the min/max price inputs.</td></tr>
+          <tr><td>View toggle</td><td>Grid or list view. The choice is remembered for the customer.</td></tr>
+          <tr><td>Mobile drawer</td><td>On small screens the sidebar becomes a slide-out drawer.</td></tr>
+        </tbody>
+      </table>
+      <h3>Filtering by ingredient</h3>
+      <p>To filter products by an active ingredient, add that data as a product metafield and mark it filterable in the Search &amp; Discovery app. Once Shopify exposes the filter, the theme displays it automatically — no code change needed.</p>
+    </section>
+
+    <section id="blog">
+      <div class="eyebrow">Section 07</div>
+      <h2>The Batch Journal blog</h2>
+      <p>Index treats the blog as a formulation log — published lab notes rather than marketing posts. Create a blog under <strong>Content → Blog posts</strong>, then point the Batch journal home-page section and the blog template at it.</p>
+      <p>Each article shows its title, image, and excerpt, with pagination once you pass the per-page limit. Write a custom excerpt on each post for the cleanest layout; the theme falls back to the opening of the post if no excerpt is set.</p>
+    </section>
+
+    <section id="colors">
+      <div class="eyebrow">Section 08</div>
+      <h2>Colors &amp; typography</h2>
+      <p>Color is managed through schemes under <strong>Theme settings → Colors</strong>. Index ships three: paper, ink, and cobalt. Each section picks a scheme, so you recolor the whole page by editing a handful of schemes rather than every section.</p>
+      <table class="keytable">
+        <thead><tr><th>Scheme</th><th>Background</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Paper</td><td>Warm off-white</td><td>Default body sections.</td></tr>
+          <tr><td>Ink</td><td>Near-black</td><td>High-contrast feature sections.</td></tr>
+          <tr><td>Cobalt</td><td>Saturated blue</td><td>Accent moments like the ticker.</td></tr>
+        </tbody>
+      </table>
+      <h3>Fonts</h3>
+      <p>Set heading and body fonts under <strong>Theme settings → Typography</strong> using the font picker. The theme pairs a display face with IBM Plex Mono for all data, labels, and specifications — that mono treatment is core to the look, so it stays fixed.</p>
+      <div class="note">
+        <span class="tag">Accessibility</span>
+        <p>The default schemes are tuned to meet WCAG AA contrast. If you change scheme colors, keep body text at a 4.5:1 contrast ratio against its background.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">Section 09</div>
+      <h2>Frequently asked questions</h2>
+
+      <details>
+        <summary>Do I need any apps to use this theme?</summary>
+        <p>No. Every feature in Index works without third-party apps. Faceted filtering uses Shopify's native filtering, which the free Search &amp; Discovery app helps you configure but does not require for basic type, price, and availability filters.</p>
+      </details>
+      <details>
+        <summary>My home page sections look empty after install. Why?</summary>
+        <p>A few sections need a resource assigned before they display content — set the collection on the Formula index section and the blog on the Batch journal section. Until then those sections stay empty by design rather than showing broken placeholders.</p>
+      </details>
+      <details>
+        <summary>How do I show ingredient percentages on a product?</summary>
+        <p>Enter them through the product's blocks and metafields so they render as the specimen table. Plain text typed into the description will show, but won't get the data-table treatment that defines the theme.</p>
+      </details>
+      <details>
+        <summary>Can I change the cobalt accent color?</summary>
+        <p>Yes — edit the accent color in each color scheme under Theme settings → Colors. Keep contrast in mind so text and interface elements stay readable.</p>
+      </details>
+      <details>
+        <summary>The collection tab strip isn't showing. What's missing?</summary>
+        <p>The strip only appears when a menu is assigned to the Collection tabs menu setting in the Collection section. Create a menu of collections in your admin, then select it there.</p>
+      </details>
+      <details>
+        <summary>Does the theme support selling in multiple currencies and languages?</summary>
+        <p>Yes. When you enable Shopify Markets, the country and language selectors appear in the theme and follow Shopify's standard behavior.</p>
+      </details>
+    </section>
+
+    <section id="support">
+      <div class="eyebrow">Section 10</div>
+      <h2>Support</h2>
+      <p>If something in the theme isn't working as described — a broken layout, a dead link, a setting that doesn't take effect — get in touch through the contact form linked from the theme listing. Support requests are answered within two business days.</p>
+      <p>When you write in, include your store URL and a short description of what you expected versus what happened. Screenshots help. Before editing theme code yourself, duplicate your theme so you have a clean copy to fall back on.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div class="wordmark">Index</div>
+      <div class="foot-note">Active skincare, fully disclosed</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
